@@ -1,0 +1,17 @@
+# Proposer 3: temperature-diverse candidate generation. READ-ONLY tools;
+# include_contents none keeps its prefill tiny (shared prefix + state only).
+name: proposer_3
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Candidate edit proposal 3 (T=0.9)
+instruction: !include ../prompts/proposer.md
+include_contents: none
+tools:
+  - read_file
+output_key: cand_3
+generate_content_config:
+  temperature: 0.9
+  top_p: 0.95
+  max_output_tokens: 2048
+  thinking_config:
+    thinking_budget: 512
+    include_thoughts: false

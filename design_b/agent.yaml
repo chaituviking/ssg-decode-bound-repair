@@ -1,0 +1,12 @@
+# DESIGN B ROOT (EXPERIMENTAL - gated on E1, E4, E5, E6; do NOT submit before those pass)
+# Shape: scout_agent -> ParallelAgent[3 proposers] -> applier.
+# Schema follows the ADK Agent Config spec; validate field names against
+# HARNESS_README section 2.3 before packaging (E5 checks nudge behaviour on a
+# non-LLM root; E6 checks that output_key state reaches later agents).
+name: ssg_parallel
+agent_class: SequentialAgent
+description: Parallel-propose / serial-verify SSG
+sub_agents:
+  - config_path: sub_agents/scout_agent.yaml
+  - config_path: sub_agents/parallel_proposers.yaml
+  - config_path: sub_agents/applier.yaml

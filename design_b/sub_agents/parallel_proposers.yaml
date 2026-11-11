@@ -1,0 +1,11 @@
+# Stage 2: k=3 proposers decode CONCURRENTLY (the near-free parallelism on a
+# memory-bandwidth-bound TP=4 server; E4 measures the actual scaling factor).
+# Proposers share one /workspace, so they are READ-ONLY: candidates are emitted
+# as text via output_key, never applied here.
+name: parallel_proposers
+agent_class: ParallelAgent
+description: Three temperature-diverse candidate edits
+sub_agents:
+  - config_path: proposer_1.yaml
+  - config_path: proposer_2.yaml
+  - config_path: proposer_3.yaml

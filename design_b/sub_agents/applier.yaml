@@ -1,0 +1,22 @@
+# Stage 3: the only agent allowed to touch /workspace. Applies candidates in
+# gate-prior order (smallest clean diff first), verifies serially with the Gate,
+# keeps the first PASS (monotone rule inside gate.py), finalizes, submits.
+name: applier
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Apply-verify-select over cand_1..3
+instruction: !include ../prompts/applier.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - submit_patch
+  - get_status
+skills:
+  - ../../submission/skills/gate
+generate_content_config:
+  temperature: 0.1
+  top_p: 0.9
+  max_output_tokens: 2048
+  thinking_config:
+    thinking_budget: 512
+    include_thoughts: false

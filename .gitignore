@@ -1,0 +1,18 @@
+# secrets / local config (the Kaggle API token lives in *.local.json — never publish)
+*.local.json
+.kaggle/
+**/access_token
+
+# competition data (21 GB snapshots) — not ours to redistribute
+data/
+
+# internal planning scratch
+might_check_later/
+
+# build artifacts / cruft
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+*.tgz
+/tmp/

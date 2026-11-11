@@ -1,0 +1,10 @@
+
+== file-axis coverage, anchors=heuristic, attempt=next distinct FILE ==
+repo                      n  file_cov@1  file_cov@2  file_cov@3  func_cov@1  func_cov@2  func_cov@3
+Textualize/rich          48        0.29        0.40        0.48        0.18        0.24        0.33
+encode/httpx              1        1.00        1.00        1.00        1.00        1.00        1.00
+fastapi/fastapi          67        0.28        0.36        0.46        0.21        0.25        0.29
+psf/requests             13        0.77        0.92        0.92        0.42        0.50        0.50
+ALL                     129        0.34        0.43        0.52        0.22        0.28        0.33
+(func_cov is conditioned on tasks whose gold patch touches a def/class: 121/129)
+(file_cov@3 - func_cov@3 = the measured value of in-file model search)

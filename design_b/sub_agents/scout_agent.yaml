@@ -1,0 +1,18 @@
+# Stage 1: runs the Scout skill once and emits ONLY a tiny target list into
+# session state (output_key), so proposers never re-pay the context.
+name: scout_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: Localize once, publish targets to state
+instruction: !include ../prompts/scout_agent.md
+tools:
+  - run_command
+output_key: scout_targets
+skills:
+  - ../../submission/skills/scout
+generate_content_config:
+  temperature: 0.1
+  top_p: 0.9
+  max_output_tokens: 1024
+  thinking_config:
+    thinking_budget: 512
+    include_thoughts: false

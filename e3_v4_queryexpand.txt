@@ -1,0 +1,22 @@
+########## scout_v4, heuristic, NO query-expand ##########
+
+== file-axis coverage, anchors=heuristic, attempt=next distinct FILE ==
+repo                      n  file_cov@1  file_cov@2  file_cov@3  func_cov@1  func_cov@2  func_cov@3
+Textualize/rich          48        0.29        0.42        0.48        0.20        0.27        0.33
+encode/httpx              1        1.00        1.00        1.00        1.00        1.00        1.00
+fastapi/fastapi          67        0.30        0.39        0.49        0.21        0.25        0.27
+psf/requests             13        0.77        0.92        0.92        0.50        0.58        0.58
+ALL                     129        0.35        0.46        0.53        0.24        0.30        0.33
+(func_cov is conditioned on tasks whose gold patch touches a def/class: 121/129)
+(file_cov@3 - func_cov@3 = the measured value of in-file model search)
+########## scout_v4, heuristic, WITH --query-expand ##########
+
+== file-axis coverage, anchors=heuristic, attempt=next distinct FILE ==
+repo                      n  file_cov@1  file_cov@2  file_cov@3  func_cov@1  func_cov@2  func_cov@3
+Textualize/rich          48        0.42        0.46        0.62        0.31        0.36        0.47
+encode/httpx              1        1.00        1.00        1.00        1.00        1.00        1.00
+fastapi/fastapi          67        0.33        0.45        0.52        0.22        0.27        0.32
+psf/requests             13        0.77        0.92        0.92        0.50        0.58        0.58
+ALL                     129        0.41        0.50        0.60        0.29        0.34        0.40
+(func_cov is conditioned on tasks whose gold patch touches a def/class: 121/129)
+(file_cov@3 - func_cov@3 = the measured value of in-file model search)

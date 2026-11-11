@@ -1,0 +1,13 @@
+########## v5 scout — TRACE CEILING (query + weighted + oracle) ##########
+== Scout localization, anchors=heuristic repro=oracle fusion=weighted ==
+repo                      n  trc   file@1   file@3   file@5  file@10   func@1   func@3   func@5  func@10
+Textualize/rich          48   46     0.33     0.48     0.58     0.75     0.15     0.29     0.38     0.56
+encode/httpx              1    1     1.00     1.00     1.00     1.00     1.00     1.00     1.00     1.00
+fastapi/fastapi          67   67     0.31     0.51     0.57     0.64     0.10     0.27     0.30     0.37
+psf/requests             13   13     0.85     0.85     0.85     0.92     0.46     0.54     0.54     0.54
+ALL                     129  127     0.38     0.53     0.60     0.71     0.16     0.31     0.36     0.47
+########## v5 scout — DEPLOYED file-axis (query, no repro) ##########
+psf/requests             13        0.77        0.92        0.92        0.50        0.58        0.58
+ALL                     129        0.41        0.50        0.60        0.29        0.34        0.40
+(func_cov is conditioned on tasks whose gold patch touches a def/class: 121/129)
+(file_cov@3 - func_cov@3 = the measured value of in-file model search)
